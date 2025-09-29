@@ -57,6 +57,7 @@ const useRtcListeners = (): IEventListener => {
 
   const handleUserJoin = (e: onUserJoinedEvent) => {
     const extraInfo = JSON.parse(e.userInfo.extraInfo || '{}');
+    console.log('用户加入', e.userInfo, extraInfo);
     const userId = extraInfo.user_id || e.userInfo.userId;
     const username = extraInfo.user_name || e.userInfo.userId;
     dispatch(

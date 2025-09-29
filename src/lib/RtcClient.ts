@@ -26,7 +26,7 @@ import VERTC, {
 } from '@volcengine/rtc';
 import RTCAIAnsExtension from '@volcengine/rtc/extension-ainr';
 import { Message } from '@arco-design/web-react';
-import Apis from '@/app/index';
+import { startAgent, stopAgent } from '@/app/index';
 import { string2tlv } from '@/utils/utils';
 import { COMMAND, INTERRUPT_PRIORITY } from '@/utils/handler';
 
@@ -127,7 +127,11 @@ export class RTCClient {
   };
 
   joinRoom = () => {
-    console.log(' ------ userJoinRoom\n', `roomId: ${this.basicInfo.room_id}\n`, `uid: ${this.basicInfo.user_id}`);
+    console.log(
+      ' ------ userJoinRoom\n',
+      `roomId: ${this.basicInfo.room_id}\n`,
+      `uid: ${this.basicInfo.user_id}`
+    );
     return this.engine.joinRoom(
       this.basicInfo.token!,
       `${this.basicInfo.room_id!}`,
@@ -350,9 +354,12 @@ export class RTCClient {
     if (this.audioBotEnabled) {
       await this.stopAgent(scene);
     }
-    await Apis.VoiceChat.StartVoiceChat({
-      SceneID: scene,
-    });
+    console.log('----开始 AI Bot 聊天 ---', scene, this.basicInfo.room_id);
+    await startAgent(this.basicInfo.room_id);
+
+    // await Apis.VoiceChat.StartVoiceChat({
+    //   SceneID: scene,
+    // });
     this.audioBotEnabled = true;
     this.audioBotStartTime = Date.now();
   };
@@ -362,9 +369,11 @@ export class RTCClient {
    */
   stopAgent = async (scene: string) => {
     if (this.audioBotEnabled || sessionStorage.getItem('audioBotEnabled')) {
-      await Apis.VoiceChat.StopVoiceChat({
-        SceneID: scene,
-      });
+      // await Apis.VoiceChat.StopVoiceChat({
+      //   SceneID: scene,
+      // });
+
+      stopAgent(this.basicInfo.room_id);
       this.audioBotStartTime = 0;
       sessionStorage.removeItem('audioBotEnabled');
     }

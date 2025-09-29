@@ -55,7 +55,7 @@ function Conversation(props: React.HTMLAttributes<HTMLDivElement>) {
           AI 准备中, 请稍侯
         </div>
       ) : (
-        ''
+        '已经好了'
       )}
       {msgHistory?.map(({ value, user, isInterrupted }, index) => {
         const isUserMsg = user === userId;
