@@ -5,6 +5,7 @@
 
 class Logger {
   public debug(...args: any[]) {
+    // eslint-disable-next-line
     console.debug(...args);
   }
 

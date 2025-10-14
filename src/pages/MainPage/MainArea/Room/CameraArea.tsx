@@ -51,6 +51,7 @@ function CameraArea(props: React.HTMLAttributes<HTMLDivElement>) {
 
   useEffect(() => {
     setVideoPlayer();
+    // eslint-disable-next-line
   }, [isVideoPublished, isScreenPublished, isScreenMode, isFullScreen, isVision]);
 
   return (

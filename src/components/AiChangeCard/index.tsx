@@ -14,7 +14,7 @@ function AIChangeCard() {
   const { scene, sceneConfigMap } = useSelector((state: RootState) => state.room);
   const dispatch = useDispatch();
   const { icon, isVision } = useScene();
-  const Scenes = Object.keys(sceneConfigMap).map(key => sceneConfigMap[key]);
+  const Scenes = Object.keys(sceneConfigMap).map((key) => sceneConfigMap[key]);
 
   const handleChecked = (checkedScene: string) => {
     dispatch(updateScene(checkedScene));
@@ -33,7 +33,7 @@ function AIChangeCard() {
         </div>
       </div>
       <div className={style.sceneContainer}>
-        {Scenes.map((key: SceneConfig) =>
+        {Scenes.map((key: SceneConfig) => (
           <CheckScene
             key={key.name}
             icon={key.icon}
@@ -41,7 +41,7 @@ function AIChangeCard() {
             checked={key.id === scene}
             onClick={() => handleChecked(key.id)}
           />
-        )}
+        ))}
       </div>
     </div>
   );

@@ -37,12 +37,12 @@ export interface FormProps {
 export const useScene = () => {
   const { scene, sceneConfigMap } = useSelector((state: RootState) => state.room);
   return sceneConfigMap[scene] || {};
-}
+};
 
 export const useRTC = () => {
   const { scene, rtcConfigMap } = useSelector((state: RootState) => state.room);
   return rtcConfigMap[scene] || {};
-}
+};
 
 export const useDeviceState = () => {
   const dispatch = useDispatch();
@@ -162,10 +162,7 @@ export const useGetDevicePermission = () => {
   return permission;
 };
 
-export const useJoin = (): [
-  boolean,
-  () => Promise<void | boolean>
-] => {
+export const useJoin = (): [boolean, () => Promise<void | boolean>] => {
   const devicePermissions = useSelector((state: RootState) => state.device.devicePermissions);
   const room = useSelector((state: RootState) => state.room);
 

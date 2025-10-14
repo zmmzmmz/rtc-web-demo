@@ -67,6 +67,7 @@ export default function () {
     return () => {
       !isOriginalDemo && document.removeEventListener('visibilitychange', handler);
     };
+    // eslint-disable-next-line
   }, []);
 
   return (

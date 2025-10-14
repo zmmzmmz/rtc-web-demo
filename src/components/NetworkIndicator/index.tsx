@@ -36,8 +36,7 @@ function NetworkIndicator() {
   const delay = room.localUser.audioStats?.rtt;
   const audioLossRateUpper = room.localUser.audioStats?.audioLossRate || 0;
   const audioLossRateLower =
-    room.remoteUsers.find((user) => user.userId === botName)?.audioStats
-      ?.audioLossRate || 0;
+    room.remoteUsers.find((user) => user.userId === botName)?.audioStats?.audioLossRate || 0;
 
   const indicators = useMemo(() => {
     switch (networkQuality) {

@@ -43,6 +43,7 @@ function MobileToolBar(props: React.HTMLAttributes<HTMLDivElement>) {
 
   useEffect(() => {
     setVideoPlayer();
+    // eslint-disable-next-line
   }, [isVideoPublished, isScreenPublished, isScreenMode]);
 
   return (
