@@ -19,7 +19,7 @@ export const checkSessionStatus = async (sessionId: string) => {
   };
 
   return fetch(
-    `http://localhost:8080/api/v1/rtc-interview-chat/query-session/${sessionId}/status`,
+    `https://joseek.com/api/v1/rtc-interview-chat/query-session/${sessionId}/status`,
     requestOptions
   )
     .then((response) => response.json())
@@ -43,7 +43,7 @@ export const createSession = async () => {
     redirect: 'follow',
   };
 
-  return fetch('http://localhost:8080/api/v1/rtc-interview-chat/create-session', requestOptions)
+  return fetch('https://joseek.com/api/v1/rtc-interview-chat/create-session', requestOptions)
     .then((response) => response.json())
     .then((result) => result);
 };
@@ -63,7 +63,7 @@ export const startAgent = async (sessionId: string) => {
     redirect: 'follow',
   };
 
-  return fetch('http://localhost:8080/api/v1/rtc-interview-chat/start-voice-chat', requestOptions)
+  return fetch('https://joseek.com/api/v1/rtc-interview-chat/start-voice-chat', requestOptions)
     .then((response) => response.json())
     .then((result) => result);
 };
@@ -83,7 +83,7 @@ export const stopAgent = async (sessionId: string) => {
     redirect: 'follow',
   };
 
-  return fetch('http://localhost:8080/api/v1/rtc-interview-chat/stop-voice-chat', requestOptions)
+  return fetch('https://joseek.com/api/v1/rtc-interview-chat/stop-voice-chat', requestOptions)
     .then((response) => response.json())
     .then((result) => result);
 };
