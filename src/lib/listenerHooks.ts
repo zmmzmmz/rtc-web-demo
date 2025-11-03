@@ -236,6 +236,7 @@ const useRtcListeners = (): IEventListener => {
   };
 
   const handleRoomBinaryMessageReceived = (event: { userId: string; message: ArrayBuffer }) => {
+    console.log('------ 收到 AI 字幕信息 message', event);
     const { message } = event;
     parser(message);
   };
